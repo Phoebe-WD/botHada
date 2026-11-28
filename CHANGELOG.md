@@ -4,6 +4,26 @@ All notable changes to BotHada will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+- GvG events module: recurring events with one-click job sign-ups for Ragnarok Origin Classic
+- `/gvg` command with subcommands: `setup`, `config`, `reset`, `create`, `list`, `cancel`, `emoji`
+- Class sign-up via a dropdown with the 14 Ragnarok Origin Classic second jobs (picking a class
+  confirms attendance), plus `Quizás` / `No voy` buttons that change the status while keeping the
+  picked class, with a live roster embed grouped into Tank / DPS / Support. Classes are grouped
+  per second job because branches of the same base diverge in role (Hunter DPS vs Bard/Dancer
+  Support, Monk DPS vs Priest Support)
+- Recurrence scheduler with automatic posting, configurable reminders and sign-up closing
+- Timezone-aware scheduling with Luxon using IANA zones (DST-safe)
+- Per-job emoji overrides so servers can use their own custom emotes
+- `interactionCreate` event handler for the class select menu and status buttons
+- `GvgSchedule` and `GvgEvent` Mongoose models
+- GvG section on the landing page and in the `/help` panel
+
+### Changed
+- Landing page features grid widened to fit four cards in one row
+
 ## [1.1.0] - 2026-03-11
 
 ### Added
