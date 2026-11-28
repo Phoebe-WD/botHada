@@ -58,6 +58,7 @@ docs/                       → Landing page and legal pages
 dist/                       → Compiled JS output (gitignored)
 .env                        → Secrets (do not commit)
 .env.example                → Template for .env
+discloud.config             → Discloud hosting config (build, start, RAM, Node version)
 ```
 
 ## Adding a new command
