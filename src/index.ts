@@ -1,6 +1,11 @@
 import dotenv from 'dotenv';
 import path from 'path';
-dotenv.config({ path: path.resolve(__dirname, '..', '.env.production') });
+dotenv.config({
+  path: [
+    path.resolve(__dirname, '..', '.env.production'),
+    path.resolve(__dirname, '..', '.env'),
+  ],
+});
 
 import { Client, GatewayIntentBits, Partials, Collection } from 'discord.js';
 import fs from 'fs';
