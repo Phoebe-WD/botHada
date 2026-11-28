@@ -6,6 +6,7 @@ import { Client, GatewayIntentBits, Partials, Collection } from 'discord.js';
 import fs from 'fs';
 import { connectDB } from './utils/database';
 import { t } from './utils/i18n';
+import { startGvgScheduler } from './utils/gvgScheduler';
 import { BotCommand, BotEvent } from './types';
 
 // ==========================================
@@ -99,6 +100,11 @@ client.on('messageCreate', async (message) => {
 client.once('clientReady', () => {
   console.log(`Bot ${client.user!.tag} is online.`);
   console.log(`Commands loaded: ${commands.size}`);
+
+  const guilds = client.guilds.cache.map((guild) => `${guild.name} [${guild.id}]`).join(', ');
+  console.log(`Guilds joined (${client.guilds.cache.size}): ${guilds || 'NONE'}`);
+
+  startGvgScheduler(client);
 });
 
 // ==========================================
