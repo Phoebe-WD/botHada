@@ -5,6 +5,7 @@ dotenv.config({
     path.resolve(__dirname, '..', '.env.production'),
     path.resolve(__dirname, '..', '.env'),
   ],
+  quiet: true,
 });
 
 import { Client, GatewayIntentBits, Partials, Collection } from 'discord.js';
