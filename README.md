@@ -37,6 +37,16 @@ npm start
 npm run dev    # Run with ts-node (no build needed)
 ```
 
+The bot loads `.env.production` first and falls back to `.env`.
+
+### Deployment (Discloud)
+
+The bot is hosted on [Discloud](https://discloud.com) through its GitHub integration: every push
+to `master` redeploys it automatically. `discloud.config` runs `npm run build` and then
+`npm run start`. Secrets (`DISCORD_TOKEN`, `CLIENT_ID`, `MONGODB_URI`) are set in the app's
+variables on Discloud, never committed. RAM changes must be made in the app settings: Discloud
+only reads `RAM` from `discloud.config` when the app is created.
+
 ## Commands
 
 All commands require Administrator permissions. Use `/command` (slash) or `!command` (prefix).
