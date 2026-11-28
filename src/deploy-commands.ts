@@ -1,7 +1,9 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
+import path from 'path';
+dotenv.config({ path: path.resolve(__dirname, '..', '.env.production') });
+
 import { REST, Routes } from 'discord.js';
 import fs from 'fs';
-import path from 'path';
 import { BotCommand } from './types';
 
 const commands: unknown[] = [];

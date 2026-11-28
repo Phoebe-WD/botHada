@@ -1,7 +1,9 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
+import path from 'path';
+dotenv.config({ path: path.resolve(__dirname, '..', '.env.production') });
+
 import { Client, GatewayIntentBits, Partials, Collection } from 'discord.js';
 import fs from 'fs';
-import path from 'path';
 import { connectDB } from './utils/database';
 import { t } from './utils/i18n';
 import { BotCommand, BotEvent } from './types';
