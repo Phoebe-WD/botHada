@@ -26,7 +26,7 @@
   <div class="hero">
     <span class="hero-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
     <h1>BotHada</h1>
-    <p data-i18n="hero.description">A Discord bot for server configuration — reaction roles, welcome system, and per-server language support.</p>
+    <p data-i18n="hero.description">A Discord bot for server configuration — reaction roles, welcome system, recurring GvG events, and per-server language support.</p>
     <a href="https://discord.com/oauth2/authorize?client_id=1480739906593493012&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener" class="cta-button">
       <i class="fa-brands fa-discord"></i> <span data-i18n="hero.cta">Add to Discord</span>
     </a>
@@ -42,6 +42,11 @@
       <span class="icon"><i class="fa-solid fa-hand-sparkles"></i></span>
       <h3 data-i18n="features.welcome.title">Welcome System</h3>
       <p data-i18n="features.welcome.desc">Greet new members with custom messages, banners, and embed colors.</p>
+    </div>
+    <div class="feature-card">
+      <span class="icon"><i class="fa-solid fa-khanda"></i></span>
+      <h3 data-i18n="features.gvg.title">GvG Events</h3>
+      <p data-i18n="features.gvg.desc">Recurring events with one-click job sign-ups, live rosters, and automatic reminders.</p>
     </div>
     <div class="feature-card">
       <span class="icon"><i class="fa-solid fa-language"></i></span>
@@ -86,6 +91,26 @@
             <tr><td><code>/welcome view</code></td><td data-i18n="cmd.welcomeView">Show current welcome configuration</td></tr>
             <tr><td><code>/welcome test</code></td><td data-i18n="cmd.welcomeTest">Simulate a new member entry</td></tr>
             <tr><td><code>/welcome reset</code></td><td data-i18n="cmd.welcomeReset">Clear all welcome configuration</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="command-group">
+      <h3 data-i18n="commands.gvg">GvG Events</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th data-i18n="commands.thCommand">Command</th><th data-i18n="commands.thDesc">Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/gvg setup &lt;#channel&gt; &lt;days&gt; &lt;time&gt;</code></td><td data-i18n="cmd.gvgSetup">Configure the recurring GvG schedule</td></tr>
+            <tr><td><code>/gvg config</code></td><td data-i18n="cmd.gvgConfig">Show the current GvG schedule</td></tr>
+            <tr><td><code>/gvg create &lt;date&gt; &lt;time&gt;</code></td><td data-i18n="cmd.gvgCreate">Create and post a one-off event</td></tr>
+            <tr><td><code>/gvg list</code></td><td data-i18n="cmd.gvgList">List upcoming events with their IDs</td></tr>
+            <tr><td><code>/gvg cancel &lt;id&gt;</code></td><td data-i18n="cmd.gvgCancel">Cancel an upcoming event</td></tr>
+            <tr><td><code>/gvg emoji &lt;job&gt; &lt;emoji&gt;</code></td><td data-i18n="cmd.gvgEmoji">Override the emoji shown for a job</td></tr>
+            <tr><td><code>/gvg reset</code></td><td data-i18n="cmd.gvgReset">Delete the recurring schedule</td></tr>
           </tbody>
         </table>
       </div>
