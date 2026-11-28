@@ -44,6 +44,119 @@
         "default_message": "Welcome to the server, {user}!",
         "greeting": "Hey <@{userId}>!"
     },
+    "gvg": {
+        "default_title": "GvG — Ragnarok Origin Classic",
+        "unknown_subcommand": "⚠️ Invalid subcommand. Options: `setup`, `config`, `reset`, `create`, `list`, `cancel`, `emoji`.",
+        "reminder": "⏰ **{title}** starts {time}",
+        "jobs": {
+            "knight": "Knight",
+            "crusader": "Crusader",
+            "hunter": "Hunter",
+            "bard": "Bard/Dancer",
+            "wizard": "Wizard",
+            "sage": "Sage",
+            "priest": "Priest",
+            "monk": "Monk",
+            "blacksmith": "Blacksmith",
+            "alchemist": "Alchemist",
+            "assassin": "Assassin",
+            "rogue": "Rogue",
+            "summoner": "Summoner",
+            "gunslinger": "Gunslinger"
+        },
+        "bases": {
+            "swordsman": "Swordsman",
+            "archer": "Archer",
+            "mage": "Mage",
+            "acolyte": "Acolyte",
+            "merchant": "Merchant",
+            "thief": "Thief",
+            "apprentice": "Apprentice",
+            "gunslinger": "Gunslinger"
+        },
+        "groups": {
+            "tank": "Tank",
+            "dps": "DPS",
+            "support": "Support"
+        },
+        "select": {
+            "placeholder": "Pick your class to confirm you're in"
+        },
+        "weekdays": {
+            "1": "Monday",
+            "2": "Tuesday",
+            "3": "Wednesday",
+            "4": "Thursday",
+            "5": "Friday",
+            "6": "Saturday",
+            "7": "Sunday"
+        },
+        "buttons": {
+            "maybe": "Maybe",
+            "no": "Can't make it"
+        },
+        "embed": {
+            "date": "📅 Date",
+            "countdown": "⏳ Starts",
+            "attending": "👥 Attending",
+            "empty": "—",
+            "nojob": "No class picked",
+            "tentative": "Maybe",
+            "declined": "Not coming",
+            "nobody": "*Nobody has signed up yet. Pick your class in the menu below.*",
+            "footer": "ID: {id}",
+            "closed": "🔒 Sign-ups closed"
+        },
+        "button": {
+            "not_found": "❌ This event no longer exists.",
+            "closed": "🔒 Sign-ups for this event are closed."
+        },
+        "setup": {
+            "usage": "⚠️ Usage: `!gvg setup <#channel> <days> <time> [timezone]`\nExample: `!gvg setup #gvg tue,thu,sun 19:45 America/Santiago`\n*For title, reminders and mention role use `/gvg setup`.*",
+            "invalid_days": "⚠️ Invalid days. Use `mon,tue,wed,thu,fri,sat,sun`.\nExample: `tue,thu,sun`",
+            "invalid_time": "⚠️ Invalid time. Format `HH:mm`, example: `19:45`",
+            "invalid_timezone": "⚠️ Invalid timezone. Use IANA format, example: `America/Santiago`",
+            "invalid_reminders": "⚠️ Invalid reminders. Minutes separated by commas, example: `180,60`",
+            "no_access": "❌ I can't see {channel}.\nGo to *Edit Channel → Permissions*, add my role and enable **View Channel**.",
+            "missing_permissions": "⚠️ I'm missing permissions in {channel}: **{permissions}**.\nEnable them in *Edit Channel → Permissions*.",
+            "success": "✅ GvG configured.\n**Days:** {days}\n**Time:** {time} ({timezone})\n**Channel:** {channel}\n**Reminders:** {reminders} min before"
+        },
+        "permissions": {
+            "view": "View Channel",
+            "send": "Send Messages",
+            "embed": "Embed Links",
+            "history": "Read Message History"
+        },
+        "config": {
+            "none": "⚠️ No GvG configured. Use `/gvg setup` first.",
+            "current": "⚙️ **GvG Configuration**\n**Title:** {title}\n**Days:** {days}\n**Time:** {time} ({timezone})\n**Channel:** {channel}\n**Reminders:** {reminders} min before\n**Posted:** {post} h before\n**Mentions:** {mention}"
+        },
+        "reset": {
+            "success": "🗑️ GvG configuration deleted. Already posted events are kept."
+        },
+        "create": {
+            "usage": "⚠️ Usage: `!gvg create <DD-MM-YYYY> <HH:mm> [title]`\nExample: `!gvg create 25-08-2026 19:45`",
+            "no_channel": "⚠️ No channel configured. Use `/gvg setup` or pass one with the `channel` option.",
+            "invalid_date": "⚠️ Invalid date. Format `DD-MM-YYYY`, example: `25-08-2026`",
+            "past_date": "⚠️ That date is already in the past.",
+            "post_failed": "❌ Couldn't post in that channel. Check my permissions.",
+            "success": "✅ Event created for {time}.\nID: `{id}`"
+        },
+        "list": {
+            "empty": "📭 No upcoming GvG events.",
+            "header": "📅 **Upcoming GvG**"
+        },
+        "cancel": {
+            "usage": "⚠️ Usage: `!gvg cancel <id>`",
+            "not_found": "❌ Couldn't find that event in this server.",
+            "success": "🗑️ Event **{title}** cancelled."
+        },
+        "emoji": {
+            "usage": "⚠️ Usage: `!gvg emoji <job> <emoji>`\nExample: `!gvg emoji hunter :hunter:`",
+            "invalid_job": "⚠️ Invalid class. Options: `knight`, `crusader`, `hunter`, `bard`, `wizard`, `sage`, `priest`, `monk`, `blacksmith`, `alchemist`, `assassin`, `rogue`, `summoner`, `gunslinger`.",
+            "success": "✅ Emoji for **{job}** updated to {emoji}."
+        }
+    },
     "help": {
         "title": "📚 Bot Help Panel",
         "description": "Here's the list of available commands. You can use both `/command` and `!command`.\n*Note: All commands require Administrator permissions (except /help).*",
@@ -53,6 +166,8 @@
         "roles_value": "`/link <emoji> <@role>` ➔ Saves which emoji gives which role.\n`/unlink <emoji>` ➔ Removes an emoji from the database.\n`/panel` ➔ Generates the interactive role selection message.",
         "welcome_title": "👋 Welcome System",
         "welcome_value": "`/welcome channel <#channel>` ➔ Set the welcome channel.\n`/welcome message <text>` ➔ Change the text (`{user}` to mention).\n`/welcome image <URL>` ➔ Add a banner.\n`/welcome color <#HEX>` ➔ Change the embed color.\n`/welcome view` ➔ Show current configuration.\n`/welcome test` ➔ Simulate a member entry.\n`/welcome reset` ➔ Clear all welcome configuration.",
+        "gvg_title": "⚔️ GvG Events",
+        "gvg_value": "`/gvg setup <#channel> <days> <time>` ➔ Configure the recurring GvG.\n`/gvg config` ➔ Show current configuration.\n`/gvg create <date> <time>` ➔ Create a one-off event.\n`/gvg list` ➔ List upcoming events.\n`/gvg cancel <id>` ➔ Cancel an event.\n`/gvg emoji <job> <emoji>` ➔ Customize a job's emoji.\n`/gvg reset` ➔ Delete the recurring configuration.",
         "footer": "For any questions contact Shica"
     },
     "language": {

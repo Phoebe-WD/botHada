@@ -35,3 +35,75 @@ export interface GuildsData {
 }
 
 export type SupportedLang = 'es' | 'en';
+
+export type GvgJobKey =
+  | 'knight'
+  | 'crusader'
+  | 'hunter'
+  | 'bard'
+  | 'wizard'
+  | 'sage'
+  | 'priest'
+  | 'monk'
+  | 'blacksmith'
+  | 'alchemist'
+  | 'assassin'
+  | 'rogue'
+  | 'summoner'
+  | 'gunslinger';
+
+export type GvgJobBase =
+  | 'swordsman'
+  | 'archer'
+  | 'mage'
+  | 'acolyte'
+  | 'merchant'
+  | 'thief'
+  | 'apprentice'
+  | 'gunslinger';
+
+export type GvgJobGroup = 'tank' | 'dps' | 'support';
+
+export type GvgStatus = 'attending' | 'tentative' | 'declined';
+
+export interface GvgJob {
+  key: GvgJobKey;
+  base: GvgJobBase;
+  group: GvgJobGroup;
+  emoji: string;
+}
+
+export interface GvgSignup {
+  userId: string;
+  status: GvgStatus;
+  job?: GvgJobKey;
+}
+
+export interface GvgEventData {
+  id: string;
+  guildId: string;
+  channelId: string;
+  messageId?: string;
+  title: string;
+  description?: string;
+  startsAt: Date;
+  mentionRoleId?: string;
+  signups: GvgSignup[];
+  remindersSent: number[];
+  posted: boolean;
+  closed: boolean;
+}
+
+export interface GvgScheduleData {
+  channelId: string;
+  title: string;
+  description?: string;
+  weekdays: number[];
+  time: string;
+  timezone: string;
+  reminderOffsets: number[];
+  postBeforeHours: number;
+  mentionRoleId?: string;
+  jobEmojis: Record<string, string>;
+  enabled: boolean;
+}

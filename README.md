@@ -1,6 +1,6 @@
 # BotHada
 
-Discord bot for server configuration. Reaction roles, welcome system, and per-server language support.
+Discord bot for server configuration. Reaction roles, welcome system, recurring GvG events with job sign-ups, and per-server language support.
 
 <!-- DOCS-IGNORE:start -->
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
@@ -12,6 +12,7 @@ Discord bot for server configuration. Reaction roles, welcome system, and per-se
 
 - TypeScript with discord.js v14
 - MongoDB with Mongoose 9
+- Luxon for timezone-aware scheduling
 - i18n (Spanish / English)
 
 ## Requirements
@@ -53,8 +54,42 @@ All commands require Administrator permissions. Use `/command` (slash) or `!comm
 | `/welcome view` | Show current welcome configuration |
 | `/welcome test` | Simulate a new member entry |
 | `/welcome reset` | Clear all welcome configuration |
+| `/gvg setup <#channel> <days> <time>` | Configure the recurring GvG schedule |
+| `/gvg config` | Show the current GvG schedule |
+| `/gvg create <date> <time>` | Create and post a one-off event |
+| `/gvg list` | List upcoming events with their IDs |
+| `/gvg cancel <id>` | Cancel an upcoming event |
+| `/gvg emoji <job> <emoji>` | Override the emoji shown for a job |
+| `/gvg reset` | Delete the recurring schedule |
 | `/language <es/en>` | Change bot language per server |
 | `/help` | Show the help panel |
+
+## GvG events
+
+Recurring events with one-click job sign-ups for Ragnarok Origin Classic, modelled on Raid-Helper.
+
+Members pick their class from a dropdown with the 14 second jobs (Knight, Crusader, Hunter,
+Bard/Dancer, Wizard, Sage, Priest, Monk, Blacksmith, Alchemist, Assassin, Rogue, Summoner,
+Gunslinger). Picking a class is what confirms attendance, so the roster always knows both who is
+coming and as what. The buttons `Quizás` / `No voy` adjust the status afterwards. The embed updates
+live with the roster grouped into Tank / DPS / Support.
+
+Classes are grouped per second job rather than per base job, because branches diverge in role:
+Hunter is DPS while Bard/Dancer is Support, and Monk is DPS while Priest is Support. Changing your
+status keeps the class you picked. To opt out, press `No voy`: you stay visible in the declined
+list, so the roster always shows who answered.
+
+```bash
+/gvg setup channel:#gvg days:mar,jue,dom time:19:45 timezone:America/Santiago reminders:180,60
+```
+
+Schedules store an IANA timezone rather than a fixed UTC offset, so DST transitions are handled
+automatically. Event times render as Discord dynamic timestamps, so each member sees their own
+local time.
+
+**Requires the bot to run 24/7.** The scheduler ticks every 60 seconds to post events, send
+reminders and close sign-ups; while the bot is offline no event is posted and no button responds.
+State lives in MongoDB, so restarts never double-post or skip a reminder.
 
 ## License
 

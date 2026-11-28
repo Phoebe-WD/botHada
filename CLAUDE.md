@@ -1,6 +1,6 @@
 # BotHada
 
-Discord bot for server configuration: reaction roles and welcome system.
+Discord bot for server configuration: reaction roles, welcome system and recurring GvG events with job sign-ups.
 
 ## Stack
 
@@ -8,6 +8,7 @@ Discord bot for server configuration: reaction roles and welcome system.
 - MongoDB with Mongoose (data persistence)
 - Environment variables with dotenv (`.env`)
 - i18n system with per-guild language support (es/en)
+- Luxon for timezone-aware scheduling (IANA zones, DST-safe)
 
 ## Structure
 
@@ -17,12 +18,17 @@ src/
   types.ts                  → Shared interfaces (BotCommand, BotEvent, data types)
   utils/
     database.ts             → MongoDB connection (connectDB)
-    config.ts               → Data access layer (loadRoles, findRoleByEmoji, saveRole, loadWelcome, etc.)
+    config.ts               → Data access layer (loadRoles, findRoleByEmoji, saveRole, loadWelcome, GvG functions, etc.)
     i18n.ts                 → t(guildId, key, vars) async translation function
+    gvgJobs.ts              → Ragnarok job catalog (keys, groups, default emojis)
+    gvgEmbed.ts             → Builds the GvG event embed and its button rows
+    gvgScheduler.ts         → Recurrence tick: materialize, post, remind, close
   models/                   → Mongoose schemas
     RoleBinding.ts          → emoji-to-role mappings per guild
     WelcomeConfig.ts        → welcome settings per guild
     GuildConfig.ts          → guild settings (language)
+    GvgSchedule.ts          → recurring GvG config per guild
+    GvgEvent.ts             → individual GvG event + sign-ups
   commands/                 → One file per command, exports default BotCommand
     setup.ts
     link.ts
@@ -31,10 +37,12 @@ src/
     help.ts                 → aliases: ['info']
     welcome.ts              → subcommands: channel, message, image, color, test, view, reset
     language.ts             → aliases: ['lang']
+    gvg.ts                  → subcommands: setup, config, reset, create, list, cancel, emoji
   events/                   → One file per event, exports default BotEvent
     messageReactionAdd.ts
     messageReactionRemove.ts
     guildMemberAdd.ts
+    interactionCreate.ts    → GvG sign-up buttons (ignores slash commands, handled in index.ts)
 locales/                    → Translation files
   es.json                   → Spanish translations
   en.json                   → English translations
@@ -123,6 +131,68 @@ All require administrator permissions in Discord. Use `/command` (slash) or `!co
 - `/welcome reset` - Clear all welcome configuration
 - `/help` / `/info` - Help panel
 - `/language <es/en>` / `/lang` - Change bot language per server
+- `/gvg setup <#channel> <days> <time>` - Configure the recurring GvG schedule
+- `/gvg config` - Show the current GvG schedule
+- `/gvg reset` - Delete the recurring schedule (posted events are kept)
+- `/gvg create <date> <time>` - Create and post a one-off event
+- `/gvg list` - List upcoming events with their IDs
+- `/gvg cancel <id>` - Cancel an upcoming event
+- `/gvg emoji <job> <emoji>` - Override the emoji shown for a job
+
+## GvG events module
+
+Recurring event system with one-click job sign-ups, modelled on Raid-Helper.
+
+**Classes** (`utils/gvgJobs.ts`) — the 14 Ragnarok Origin Classic **second jobs**, each carrying its
+`base` (the first job it branches from) and its `group`. Grouping is per second job, not per base,
+because branches of the same base diverge in role — Hunter is dps while Bard/Dancer is support, and
+Monk is dps while Priest is support. Default emojis are Unicode; `/gvg emoji` overrides them with
+server custom emotes. Every key and emoji must stay unique.
+
+**Sign-up components** — 2 action rows: a string select menu with the 14 classes (each option shows
+`base · group` as its description), then the buttons `Quizás` / `No voy`.
+
+Picking a class is the "I'm in" action: it sets the user to attending with that class. There is
+deliberately **no separate "I'm in" button** — it would be a no-op for anyone who already picked a
+class, and a class-less yes defeats the point of tracking the GvG composition. The two status
+buttons only change the status and **keep the class the user already picked**, so a member who
+marks `Quizás` and later re-picks their class keeps a consistent roster entry.
+
+There is also **no "leave" button**: opting out is `No voy`, which keeps the member visible in the
+declined list — useful for a guild roster. Sign-ups are therefore never erased from the UI, only
+moved between the three statuses.
+
+The `customId` format is `gvg:<eventId>:<action>`, where the select menu uses the literal action
+`job`. The handler still accepts the legacy `yes` and `leave` actions so buttons on already-posted
+messages keep working.
+
+*Sin clase elegida* now only collects sign-ups whose stored class key is no longer in the catalog.
+
+A sign-up whose stored class key is not in the catalog (left over from an older catalog) is treated
+as attending without a class rather than disappearing from the roster.
+
+**Embed** — class fields render only when at least one member picked that class, so the embed stays
+compact with 14 classes. The Tank / DPS / Support counters always render.
+
+**Scheduler** (`utils/gvgScheduler.ts`) — started from `clientReady` in `index.ts`, ticks every
+60s and runs four steps in order: materialize occurrences from the schedule, post events due for
+publishing, send reminders, close events that already started (buttons disabled).
+
+State lives in MongoDB, not in memory — flags `posted`, `remindersSent[]` and `closed` make every
+step idempotent, so a container restart never double-posts or skips a reminder. The scheduler
+requires the bot to run 24/7; with the bot offline no event is posted and no button responds.
+
+**Timezones** — schedules store an IANA zone (e.g. `America/Santiago`), never a fixed UTC offset,
+so DST transitions are handled by Luxon. Event dates render as Discord dynamic timestamps, so each
+member sees the time in their own local zone.
+
+**`/gvg setup` replaces the whole schedule.** Optional arguments left out are cleared, not kept —
+`saveGvgSchedule` takes an `unset` list because Mongoose silently drops `undefined` values from
+`$set`, which would otherwise make it impossible to remove a mention role or description.
+
+**Mentions** — always build them with `formatMention(guildId, roleId)`. The `@everyone` role shares
+its id with the guild and Discord does not notify on `<@&id>` for it, only on the literal
+`@everyone` text (which also renders as `@@everyone` when built as a role mention).
 
 ## Development
 
