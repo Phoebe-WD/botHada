@@ -57,6 +57,7 @@ docs/                       → Landing page and legal pages
   index.html                → Main landing page
   style.css                 → Landing page styles
   i18n.js                   → Client-side i18n for landing page (ES/EN)
+  assets/                   → Bot logo source + favicon (32px) and apple-touch-icon (180px)
   legal/
     terms-of-service.html   → Terms of Service
     privacy-policy.html     → Privacy Policy
