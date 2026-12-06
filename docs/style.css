@@ -89,17 +89,25 @@
   max-width: 1060px;
   margin: 0 auto;
   padding: 0 2rem 4rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1.5rem;
 }
 
 .feature-card {
+  flex: 1 1 280px;
+  max-width: 320px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 1.8rem 1.5rem;
   transition: border-color 0.2s, transform 0.2s;
+}
+
+footer .footer-disclaimer {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
 }
 
 .feature-card:hover {
@@ -235,7 +243,10 @@
 
   .features {
     padding: 0 1.5rem 3rem;
-    grid-template-columns: 1fr;
+  }
+
+  .feature-card {
+    max-width: none;
   }
 
   .links-section {
