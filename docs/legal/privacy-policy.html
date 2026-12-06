@@ -25,7 +25,7 @@
 
   <header>
     <h1 data-i18n="pp.title">Privacy Policy</h1>
-    <p class="updated" data-i18n="pp.updated">Last updated: November 28, 2026</p>
+    <p class="updated" data-i18n="pp.updated">Last updated: December 6, 2026</p>
   </header>
 
   <main>
@@ -36,7 +36,7 @@
 
     <section>
       <h2 data-i18n="pp.2.title">2. Data We Collect</h2>
-      <p data-i18n="pp.2.p">The Bot stores the following data. Most of it is server configuration set by administrators; GvG sign-ups also store the Discord user ID of the members who sign up:</p>
+      <p data-i18n="pp.2.p">The Bot stores the following data. Most of it is server configuration set by administrators; GvG sign-ups and auction wishlists also store the Discord user ID of the members who use them:</p>
 
       <div class="table-wrapper">
         <table>
@@ -53,7 +53,7 @@
             </tr>
             <tr>
               <td data-i18n="pp.2.d2">Channel IDs</td>
-              <td data-i18n="pp.2.p2">Know where to send welcome messages</td>
+              <td data-i18n="pp.2.p2">Know where to send welcome messages and auction alerts</td>
             </tr>
             <tr>
               <td data-i18n="pp.2.d3">Role IDs</td>
@@ -79,13 +79,17 @@
               <td data-i18n="pp.2.d8">GvG sign-ups</td>
               <td data-i18n="pp.2.p8">Discord user ID, attendance status and chosen class of each member who signs up, to show the event roster</td>
             </tr>
+            <tr>
+              <td data-i18n="pp.2.d9">Auction wishlists</td>
+              <td data-i18n="pp.2.p9">Discord user ID, chosen WoW Forever faction and game mode, watched item IDs and names, maximum price and the last price notified, to send price alerts</td>
+            </tr>
           </tbody>
         </table>
       </div>
 
       <h3 data-i18n="pp.2.noCollect">Data We Do NOT Collect</h3>
       <ul>
-        <li data-i18n-html="pp.2.no1"><strong>No other personal user data</strong> — Apart from the Discord user ID attached to a GvG sign-up, we do not store usernames, user IDs, email addresses, IP addresses, or any other personally identifiable information.</li>
+        <li data-i18n-html="pp.2.no1"><strong>No other personal user data</strong> — Apart from the Discord user ID attached to GvG sign-ups and auction wishlists, we do not store usernames, email addresses, IP addresses, or any other personally identifiable information.</li>
         <li data-i18n-html="pp.2.no2"><strong>No message content</strong> — The Bot reads message content only to detect commands (messages starting with <code>!</code> or <code>/</code>). Messages are not stored or logged.</li>
         <li data-i18n-html="pp.2.no3"><strong>No usage analytics</strong> — We do not track how often users interact with the Bot.</li>
         <li data-i18n-html="pp.2.no4"><strong>No data from minors</strong> — We do not knowingly collect data from anyone under the age of 13.</li>
@@ -100,6 +104,7 @@
         <li data-i18n="pp.3.li2">Sending welcome messages when new members join a server.</li>
         <li data-i18n="pp.3.li3">Displaying bot responses in the server's configured language.</li>
         <li data-i18n="pp.3.li4">Posting GvG events, showing who signed up and with which class, and sending reminders.</li>
+        <li data-i18n="pp.3.li5">Checking WoW Forever auction house prices and mentioning members in the alerts channel when an item on their wishlist drops to their price.</li>
       </ul>
       <p data-i18n-html="pp.3.p2">Data is <strong>never</strong> used for advertising, marketing, selling to third parties, or profiling/tracking users.</p>
     </section>
@@ -115,7 +120,7 @@
 
     <section>
       <h2 data-i18n="pp.5.title">5. Data Retention</h2>
-      <p data-i18n="pp.5.p">Configuration data is retained as long as the Bot remains in the server. When the Bot is removed from a server, administrators can request deletion of all associated data. GvG events and their sign-ups are kept after the event ends as a record of past rosters, until deletion is requested.</p>
+      <p data-i18n="pp.5.p">Configuration data is retained as long as the Bot remains in the server. When the Bot is removed from a server, administrators can request deletion of all associated data. GvG events and their sign-ups are kept after the event ends as a record of past rosters, until deletion is requested. Auction wishlist items are kept until the member removes them.</p>
     </section>
 
     <section>
@@ -127,6 +132,7 @@
         <li data-i18n="pp.6.li3">Contact us to request complete deletion of all data associated with their server.</li>
         <li data-i18n-html="pp.6.li4">Use <code>/gvg cancel &lt;id&gt;</code> to delete an upcoming GvG event and its sign-ups, and <code>/gvg reset</code> to delete the recurring GvG schedule.</li>
       </ul>
+      <p data-i18n-html="pp.6.p2">Members can use <code>/wowlist remove &lt;item&gt;</code> to delete items from their own auction wishlist, and <code>/wowlist reset</code> to delete their auction profile and whole wishlist.</p>
     </section>
 
     <section>
@@ -135,12 +141,13 @@
       <ul>
         <li data-i18n-html="pp.7.li1"><strong>Discord API</strong> — To receive commands and perform actions. Subject to <a href="https://discord.com/privacy" target="_blank" rel="noopener">Discord's Privacy Policy</a>.</li>
         <li data-i18n-html="pp.7.li2"><strong>MongoDB Atlas</strong> — To store configuration data. Subject to <a href="https://www.mongodb.com/legal/privacy-policy" target="_blank" rel="noopener">MongoDB's Privacy Policy</a>.</li>
+        <li data-i18n-html="pp.7.li3"><strong>Blizzard Battle.net API</strong> — To read public WoW Forever auction house prices and item names. No user data is sent to Blizzard.</li>
       </ul>
     </section>
 
     <section>
       <h2 data-i18n="pp.8.title">8. Children's Privacy</h2>
-      <p data-i18n="pp.8.p">The Bot does not knowingly collect any personal information from children under the age of 13. The only user data it stores is the Discord user ID attached to GvG sign-ups, and Discord itself requires users to be at least 13.</p>
+      <p data-i18n="pp.8.p">The Bot does not knowingly collect any personal information from children under the age of 13. The only user data it stores is the Discord user ID attached to GvG sign-ups and auction wishlists, and Discord itself requires users to be at least 13.</p>
     </section>
 
     <section>

@@ -26,7 +26,7 @@
   <div class="hero">
     <span class="hero-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
     <h1>BotHada</h1>
-    <p data-i18n="hero.description">A Discord bot for server configuration — reaction roles, welcome system, recurring GvG events, and per-server language support.</p>
+    <p data-i18n="hero.description">A Discord bot for server configuration — reaction roles, welcome system, recurring GvG events, WoW Forever auction alerts, and per-server language support.</p>
     <a href="https://discord.com/oauth2/authorize?client_id=1480739906593493012&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener" class="cta-button">
       <i class="fa-brands fa-discord"></i> <span data-i18n="hero.cta">Add to Discord</span>
     </a>
@@ -49,6 +49,11 @@
       <p data-i18n="features.gvg.desc">Recurring events with one-click job sign-ups, live rosters, and automatic reminders.</p>
     </div>
     <div class="feature-card">
+      <span class="icon"><i class="fa-solid fa-coins"></i></span>
+      <h3 data-i18n="features.auction.title">Auction Alerts</h3>
+      <p data-i18n="features.auction.desc">Members keep a WoW Forever wishlist and get pinged when an item drops to their price.</p>
+    </div>
+    <div class="feature-card">
       <span class="icon"><i class="fa-solid fa-language"></i></span>
       <h3 data-i18n="features.lang.title">Multi-language</h3>
       <p data-i18n="features.lang.desc">Switch between Spanish and English on a per-server basis.</p>
@@ -57,7 +62,7 @@
 
   <div class="commands-section">
     <h2 data-i18n="commands.title">Commands</h2>
-    <p class="commands-note" data-i18n-html="commands.note">All commands require <strong>Administrator</strong> permissions. Use <code>/command</code> (slash) or <code>!command</code> (prefix).</p>
+    <p class="commands-note" data-i18n-html="commands.note">All commands require <strong>Administrator</strong> permissions, except <code>/help</code> and <code>/wowlist</code>. Use <code>/command</code> (slash) or <code>!command</code> (prefix).</p>
 
     <div class="command-group">
       <h3 data-i18n="commands.roles">Roles</h3>
@@ -85,7 +90,7 @@
           </thead>
           <tbody>
             <tr><td><code>/welcome channel &lt;#channel&gt;</code></td><td data-i18n="cmd.welcomeChannel">Set the welcome channel</td></tr>
-            <tr><td><code>/welcome message &lt;text&gt;</code></td><td data-i18n="cmd.welcomeMessage">Set welcome message (<code>{user}</code> to mention)</td></tr>
+            <tr><td><code>/welcome message &lt;text&gt;</code></td><td data-i18n-html="cmd.welcomeMessage">Set welcome message (<code>{user}</code> to mention)</td></tr>
             <tr><td><code>/welcome image &lt;URL&gt;</code></td><td data-i18n="cmd.welcomeImage">Set welcome banner image</td></tr>
             <tr><td><code>/welcome color &lt;#HEX&gt;</code></td><td data-i18n="cmd.welcomeColor">Set welcome embed color</td></tr>
             <tr><td><code>/welcome view</code></td><td data-i18n="cmd.welcomeView">Show current welcome configuration</td></tr>
@@ -111,6 +116,26 @@
             <tr><td><code>/gvg cancel &lt;id&gt;</code></td><td data-i18n="cmd.gvgCancel">Cancel an upcoming event</td></tr>
             <tr><td><code>/gvg emoji &lt;job&gt; &lt;emoji&gt;</code></td><td data-i18n="cmd.gvgEmoji">Override the emoji shown for a job</td></tr>
             <tr><td><code>/gvg reset</code></td><td data-i18n="cmd.gvgReset">Delete the recurring schedule</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="command-group">
+      <h3 data-i18n="commands.wow">WoW Forever</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th data-i18n="commands.thCommand">Command</th><th data-i18n="commands.thDesc">Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/wowlist config &lt;faction&gt; &lt;mode&gt;</code></td><td data-i18n="cmd.wowlistConfig">Choose your auction house</td></tr>
+            <tr><td><code>/wowlist add &lt;item&gt; &lt;price&gt;</code></td><td data-i18n-html="cmd.wowlistAdd">Get alerted when an item drops to your price (e.g. <code>12g 50s</code>)</td></tr>
+            <tr><td><code>/wowlist remove &lt;item&gt;</code></td><td data-i18n="cmd.wowlistRemove">Remove an item from your wishlist</td></tr>
+            <tr><td><code>/wowlist list</code></td><td data-i18n="cmd.wowlistList">Show your wishlist and auction house</td></tr>
+            <tr><td><code>/wowlist reset</code></td><td data-i18n="cmd.wowlistReset">Delete your auction profile and whole wishlist</td></tr>
+            <tr><td><code>/wowlist channel &lt;#channel&gt;</code></td><td data-i18n="cmd.wowlistChannel">(Admin) Channel where price alerts are posted</td></tr>
+            <tr><td><code>/wowlist test</code></td><td data-i18n="cmd.wowlistTest">(Admin) Post a sample alert in the alerts channel</td></tr>
           </tbody>
         </table>
       </div>
@@ -148,6 +173,7 @@
 
   <footer>
     <p data-i18n="footer">BotHada &mdash; Discord Server Configuration Bot</p>
+    <p class="footer-disclaimer" data-i18n="footer.disclaimer">World of Warcraft and Blizzard Entertainment are trademarks of Blizzard Entertainment, Inc. BotHada is not affiliated with or endorsed by Blizzard.</p>
   </footer>
 
   <script src="i18n.js"></script>
