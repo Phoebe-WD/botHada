@@ -1,11 +1,13 @@
 import {
   ChannelType,
+  Client,
   MessageFlags,
   PermissionFlagsBits,
   PermissionsBitField,
   SlashCommandBuilder,
 } from 'discord.js';
 import {
+  deleteAuctionData,
   getAuctionChannel,
   getAuctionProfile,
   getGuildLanguage,
@@ -22,12 +24,29 @@ import {
   parseFaction,
   parseMode,
 } from '../utils/auctionHouses';
+import { deliverAlert } from '../utils/auctionWatcher';
 import { formatPrice, parsePrice } from '../utils/goldFormat';
 import { t } from '../utils/i18n';
 import { fetchItemName, isAuctionApiConfigured } from '../utils/wowAuctionApi';
-import { AuctionFaction, AuctionMode, BotCommand } from '../types';
+import {
+  AuctionFaction,
+  AuctionMode,
+  AuctionProfileData,
+  BotCommand,
+  SupportedLang,
+} from '../types';
 
 const MAX_ITEMS_PER_USER = 25;
+const ADMIN_SUBCOMMANDS = ['channel', 'test'];
+
+const SAMPLE_ITEM_ID = 2589;
+const SAMPLE_PRICE = 12_500;
+const SAMPLE_MAX_PRICE = 20_000;
+const SAMPLE_PROFILE: AuctionProfileData = { faction: 'horde', mode: 'normal' };
+
+async function itemLanguage(gid: string): Promise<SupportedLang> {
+  return (await getGuildLanguage(gid)) === 'en' ? 'en' : 'es';
+}
 
 function parseItemId(input: string): number | null {
   const match = input.trim().match(/item=(\d+)/) ?? input.trim().match(/^#?(\d+)$/);
@@ -59,8 +78,7 @@ async function runAdd(gid: string, userId: string, itemInput: string, priceInput
     return t(gid, 'wishlist.add.limit', { max: String(MAX_ITEMS_PER_USER) });
   }
 
-  const lang = (await getGuildLanguage(gid)) === 'en' ? 'en' : 'es';
-  const itemName = await fetchItemName(itemId, lang).catch(() => undefined);
+  const itemName = await fetchItemName(itemId, await itemLanguage(gid)).catch(() => undefined);
   await saveWishlistItem({ guildId: gid, userId, itemId, itemName, maxPrice });
 
   const success = await t(gid, 'wishlist.add.success', {
@@ -98,6 +116,29 @@ async function runList(gid: string, userId: string): Promise<string> {
 async function runChannel(gid: string, channelId: string): Promise<string> {
   await setAuctionChannel(gid, channelId);
   return t(gid, 'wishlist.channel.success', { channel: `<#${channelId}>` });
+}
+
+async function runTest(client: Client, gid: string, userId: string): Promise<string> {
+  const profile = (await getAuctionProfile(gid, userId)) ?? SAMPLE_PROFILE;
+  const itemName = isAuctionApiConfigured()
+    ? await fetchItemName(SAMPLE_ITEM_ID, await itemLanguage(gid)).catch(() => undefined)
+    : undefined;
+
+  const delivery = await deliverAlert(
+    client,
+    {
+      item: { id: 'test', guildId: gid, userId, itemId: SAMPLE_ITEM_ID, itemName, maxPrice: SAMPLE_MAX_PRICE },
+      profile,
+    },
+    SAMPLE_PRICE,
+    await t(gid, 'wishlist.test.preface'),
+  );
+  return t(gid, `wishlist.test.${delivery}`);
+}
+
+async function runReset(gid: string, userId: string): Promise<string> {
+  const deleted = await deleteAuctionData(gid, userId);
+  return t(gid, deleted ? 'wishlist.reset.success' : 'wishlist.reset.nothing');
 }
 
 const command: BotCommand = {
@@ -155,6 +196,12 @@ const command: BotCommand = {
     )
     .addSubcommand((sub) => sub.setName('list').setDescription('Show your wishlist'))
     .addSubcommand((sub) =>
+      sub.setName('reset').setDescription('Delete your auction profile and your whole wishlist'),
+    )
+    .addSubcommand((sub) =>
+      sub.setName('test').setDescription('Admin: post a sample alert in the alerts channel'),
+    )
+    .addSubcommand((sub) =>
       sub
         .setName('channel')
         .setDescription('Admin: set the channel where alerts are posted')
@@ -167,11 +214,16 @@ const command: BotCommand = {
         ),
     ),
 
-  async execute(interaction) {
+  async execute(interaction, client) {
     const gid = interaction.guildId!;
     const userId = interaction.user.id;
     const sub = interaction.options.getSubcommand();
+    const isAdmin = interaction.memberPermissions?.has(PermissionFlagsBits.Administrator) ?? false;
     await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+
+    if (ADMIN_SUBCOMMANDS.includes(sub) && !isAdmin) {
+      return interaction.editReply({ content: await t(gid, 'common.no_permissions') });
+    }
 
     let content: string;
     switch (sub) {
@@ -197,10 +249,14 @@ const command: BotCommand = {
       case 'list':
         content = await runList(gid, userId);
         break;
+      case 'reset':
+        content = await runReset(gid, userId);
+        break;
+      case 'test':
+        content = await runTest(client, gid, userId);
+        break;
       case 'channel':
-        content = interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)
-          ? await runChannel(gid, interaction.options.getChannel('channel', true).id)
-          : await t(gid, 'common.no_permissions');
+        content = await runChannel(gid, interaction.options.getChannel('channel', true).id);
         break;
       default:
         content = await t(gid, 'wishlist.usage');
@@ -209,10 +265,18 @@ const command: BotCommand = {
     return interaction.editReply({ content });
   },
 
-  async executePrefix(message, args) {
+  async executePrefix(message, args, client) {
     const gid = message.guild!.id;
     const userId = message.author.id;
-    const sub = args.shift()?.toLowerCase();
+    const sub = args.shift()?.toLowerCase() ?? '';
+    const isAdmin =
+      (message.member?.permissions as PermissionsBitField | undefined)?.has(
+        PermissionsBitField.Flags.Administrator,
+      ) ?? false;
+
+    if (ADMIN_SUBCOMMANDS.includes(sub) && !isAdmin) {
+      return message.reply(await t(gid, 'common.no_permissions'));
+    }
 
     switch (sub) {
       case 'config': {
@@ -240,14 +304,11 @@ const command: BotCommand = {
       }
       case 'list':
         return message.reply(await runList(gid, userId));
+      case 'reset':
+        return message.reply(await runReset(gid, userId));
+      case 'test':
+        return message.reply(await runTest(client, gid, userId));
       case 'channel': {
-        if (
-          !(message.member?.permissions as PermissionsBitField | undefined)?.has(
-            PermissionsBitField.Flags.Administrator,
-          )
-        ) {
-          return message.reply(await t(gid, 'common.no_permissions'));
-        }
         const channelId = args[0]?.match(/^<#(\d+)>$/)?.[1];
         if (!channelId) return message.reply(await t(gid, 'wishlist.channel.usage'));
         return message.reply(await runChannel(gid, channelId));

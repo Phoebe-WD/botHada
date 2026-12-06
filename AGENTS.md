@@ -44,7 +44,7 @@ src/
     welcome.ts              → subcommands: channel, message, image, color, test, view, reset
     language.ts             → aliases: ['lang']
     gvg.ts                  → subcommands: setup, config, reset, create, list, cancel, emoji
-    wowlist.ts              → subcommands: config, add, remove, list, channel
+    wowlist.ts              → subcommands: config, add, remove, list, reset, channel, test
   events/                   → One file per event, exports default BotEvent
     messageReactionAdd.ts
     messageReactionRemove.ts
@@ -125,7 +125,7 @@ All user-facing text must go through the translation system:
 ## Bot commands
 
 All require administrator permissions in Discord, except `/help` and `/wowlist` (open to every
-member; only `/wowlist channel` checks for Administrator at runtime). Use `/command` (slash) or
+member; only `/wowlist channel` and `/wowlist test` check for Administrator at runtime). Use `/command` (slash) or
 `!command` (prefix).
 
 - `/setup` - Create predefined roles and voice channels
@@ -152,7 +152,9 @@ member; only `/wowlist channel` checks for Administrator at runtime). Use `/comm
 - `/wowlist add <item> <price>` - Watch an item (ID or Wowhead link) below a price
 - `/wowlist remove <item>` - Stop watching an item
 - `/wowlist list` - Show the member's wishlist and auction house
+- `/wowlist reset` - Delete the member's auction profile and whole wishlist
 - `/wowlist channel <#channel>` - (Admin) Channel where alerts are posted
+- `/wowlist test` - (Admin) Post a sample alert in the alerts channel
 
 ## GvG events module
 
@@ -242,6 +244,10 @@ yet or it dropped below the last notified price. When the price rises above the 
 disappears, `lastNotifiedPrice` is cleared so the next drop alerts again. Bid-only auctions (no
 `buyout`) are ignored. Items are matched by `item.id` only; bonus-list variants are not
 distinguished.
+
+**Test alert** — `/wowlist test` goes through `deliverAlert`, the same function the watcher uses,
+with a "test" preface line, so the preview always matches real alerts and also proves the bot can
+post in the alerts channel. It uses item 2589 and the admin's profile (Horde · Normal if unset).
 
 **Prices** — `parsePrice` accepts `12g 50s 25c`, `12o 50p 25c` (Spanish client letters), a
 single denomination, or plain gold with up to 4 decimals. Silver and copper above 99 are rejected
