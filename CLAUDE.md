@@ -1,6 +1,6 @@
 # BotHada
 
-Discord bot for server configuration: reaction roles, welcome system and recurring GvG events with job sign-ups.
+Discord bot for server configuration: reaction roles, welcome system, recurring GvG events with job sign-ups and WoW Forever auction house price alerts.
 
 ## Stack
 
@@ -23,12 +23,18 @@ src/
     gvgJobs.ts              → Ragnarok job catalog (keys, groups, default emojis)
     gvgEmbed.ts             → Builds the GvG event embed and its button rows
     gvgScheduler.ts         → Recurrence tick: materialize, post, remind, close
+    auctionHouses.ts        → WoW Forever faction × mode → auction house id
+    goldFormat.ts           → parsePrice / formatPrice (gold, silver, copper)
+    wowAuctionApi.ts        → Blizzard OAuth + Forever auction/item endpoints
+    auctionWatcher.ts       → Polls watched houses and posts price alerts
   models/                   → Mongoose schemas
     RoleBinding.ts          → emoji-to-role mappings per guild
     WelcomeConfig.ts        → welcome settings per guild
-    GuildConfig.ts          → guild settings (language)
+    GuildConfig.ts          → guild settings (language, auction alerts channel)
     GvgSchedule.ts          → recurring GvG config per guild
     GvgEvent.ts             → individual GvG event + sign-ups
+    AuctionProfile.ts       → a member's WoW Forever faction + mode, per guild
+    WishlistItem.ts         → a member's watched item + max price
   commands/                 → One file per command, exports default BotCommand
     setup.ts
     link.ts
@@ -38,6 +44,7 @@ src/
     welcome.ts              → subcommands: channel, message, image, color, test, view, reset
     language.ts             → aliases: ['lang']
     gvg.ts                  → subcommands: setup, config, reset, create, list, cancel, emoji
+    wowlist.ts              → subcommands: config, add, remove, list, channel
   events/                   → One file per event, exports default BotEvent
     messageReactionAdd.ts
     messageReactionRemove.ts
@@ -117,7 +124,9 @@ All user-facing text must go through the translation system:
 
 ## Bot commands
 
-All require administrator permissions in Discord. Use `/command` (slash) or `!command` (prefix).
+All require administrator permissions in Discord, except `/help` and `/wowlist` (open to every
+member; only `/wowlist channel` checks for Administrator at runtime). Use `/command` (slash) or
+`!command` (prefix).
 
 - `/setup` - Create predefined roles and voice channels
 - `/link <emoji> <@role>` - Link emoji to role
@@ -139,6 +148,11 @@ All require administrator permissions in Discord. Use `/command` (slash) or `!co
 - `/gvg list` - List upcoming events with their IDs
 - `/gvg cancel <id>` - Cancel an upcoming event
 - `/gvg emoji <job> <emoji>` - Override the emoji shown for a job
+- `/wowlist config <faction> <mode>` - Set the member's WoW Forever auction house
+- `/wowlist add <item> <price>` - Watch an item (ID or Wowhead link) below a price
+- `/wowlist remove <item>` - Stop watching an item
+- `/wowlist list` - Show the member's wishlist and auction house
+- `/wowlist channel <#channel>` - (Admin) Channel where alerts are posted
 
 ## GvG events module
 
@@ -194,6 +208,44 @@ member sees the time in their own local zone.
 **Mentions** — always build them with `formatMention(guildId, roleId)`. The `@everyone` role shares
 its id with the guild and Discord does not notify on `<@&id>` for it, only on the literal
 `@everyone` text (which also renders as `@@everyone` when built as a role mention).
+
+## WoW Forever auction alerts
+
+Members watch items on the WoW Forever auction house and get pinged in the guild's alerts channel
+when one is listed at or below their price.
+
+**API** — Blizzard Game Data API, not officially documented for Forever; everything below was
+verified against the live API in Dec 2026. OAuth client credentials (`BLIZZARD_CLIENT_ID`,
+`BLIZZARD_CLIENT_SECRET`, `BLIZZARD_REGION`); without them the watcher does not start and
+`/wowlist add` refuses. Namespaces are `dynamic-forever-{region}` (auctions) and
+`static-forever-{region}` (item names, `es_MX` / `en_US`).
+- `/data/wow/ruleset/{id}/auctions/{house}` → items, `buyout` in copper per listing.
+- `/data/wow/ruleset/{id}/auctions/{house}/commodities` → materials under the key `auctions`
+  (not `commodities`), `unit_price` in copper.
+- The ruleset in the path does not filter anything: every ruleset serves identical data per
+  house id, so the code always uses ruleset 2.
+- Houses: 110/111 Alliance PvP/Normal, 113/114 Horde, 116/117 Blackwater, 119–121 RP,
+  123–125 RP-PvP (alliance, horde, neutral). Hardcore houses 112/115/118 come back empty and are
+  not offered. The PvP vs Normal order within a faction comes from community mapping.
+- `If-Modified-Since` returns 304, so the watcher polls every 10 min and only downloads when the
+  hourly snapshot changed. A busy house is ~18 MB of items + ~10 MB of commodities; houses are
+  processed one at a time to fit Discloud's 512 MB.
+- Many item ids return 404 from the static item endpoint, so the item name is optional and items
+  are added by id, never searched by name.
+
+**Profile** — faction and mode live on `AuctionProfile`, not on each item: the house is derived
+at check time, so switching faction moves the whole wishlist. Changing the profile clears
+`lastNotifiedPrice` because prices from another house are not comparable.
+
+**Anti-spam** — an alert fires when the lowest price is ≤ the max and either nothing was notified
+yet or it dropped below the last notified price. When the price rises above the max or the item
+disappears, `lastNotifiedPrice` is cleared so the next drop alerts again. Bid-only auctions (no
+`buyout`) are ignored. Items are matched by `item.id` only; bonus-list variants are not
+distinguished.
+
+**Prices** — `parsePrice` accepts `12g 50s 25c`, `12o 50p 25c` (Spanish client letters), a
+single denomination, or plain gold with up to 4 decimals. Silver and copper above 99 are rejected
+rather than normalized.
 
 ## Development
 

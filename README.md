@@ -1,6 +1,6 @@
 # BotHada
 
-Discord bot for server configuration. Reaction roles, welcome system, recurring GvG events with job sign-ups, and per-server language support.
+Discord bot for server configuration. Reaction roles, welcome system, recurring GvG events with job sign-ups, WoW Forever auction house price alerts, and per-server language support.
 
 <!-- DOCS-IGNORE:start -->
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
@@ -43,13 +43,15 @@ The bot loads `.env.production` first and falls back to `.env`.
 
 The bot is hosted on [Discloud](https://discloud.com) through its GitHub integration: every push
 to `master` redeploys it automatically. `discloud.config` runs `npm run build` and then
-`npm run start`. Secrets (`DISCORD_TOKEN`, `CLIENT_ID`, `MONGODB_URI`) are set in the app's
+`npm run start`. Secrets (`DISCORD_TOKEN`, `CLIENT_ID`, `MONGODB_URI`, `BLIZZARD_CLIENT_ID`,
+`BLIZZARD_CLIENT_SECRET`, `BLIZZARD_REGION`) are set in the app's
 variables on Discloud, never committed. RAM changes must be made in the app settings: Discloud
 only reads `RAM` from `discloud.config` when the app is created.
 
 ## Commands
 
-All commands require Administrator permissions. Use `/command` (slash) or `!command` (prefix).
+All commands require Administrator permissions, except `/help` and `/wowlist` (only
+`/wowlist channel` is admin-only). Use `/command` (slash) or `!command` (prefix).
 
 | Command | Description |
 |---------|-------------|
@@ -71,6 +73,11 @@ All commands require Administrator permissions. Use `/command` (slash) or `!comm
 | `/gvg cancel <id>` | Cancel an upcoming event |
 | `/gvg emoji <job> <emoji>` | Override the emoji shown for a job |
 | `/gvg reset` | Delete the recurring schedule |
+| `/wowlist config <faction> <mode>` | Choose your WoW Forever auction house |
+| `/wowlist add <item> <price>` | Get alerted when an item drops to your price |
+| `/wowlist remove <item>` | Remove an item from your wishlist |
+| `/wowlist list` | Show your wishlist and auction house |
+| `/wowlist channel <#channel>` | (Admin) Channel where price alerts are posted |
 | `/language <es/en>` | Change bot language per server |
 | `/help` | Show the help panel |
 
@@ -100,6 +107,24 @@ local time.
 **Requires the bot to run 24/7.** The scheduler ticks every 60 seconds to post events, send
 reminders and close sign-ups; while the bot is offline no event is posted and no button responds.
 State lives in MongoDB, so restarts never double-post or skip a reminder.
+
+## WoW Forever auction alerts
+
+Members keep a personal wishlist of items with a target price and get pinged in the server's
+alerts channel when the item is listed at or below it.
+
+```bash
+/wowlist config faction:Horde mode:Normal
+/wowlist add item:2589 price:12g 50s
+```
+
+Prices accept the in-game format (`12g 50s 25c`, or `12o 50p 25c` as the Spanish client writes
+it), a single denomination (`50s`), or plain gold (`12.5`). Items are added by ID or Wowhead link.
+
+Data comes from Blizzard's Game Data API for WoW: Forever, which publishes a snapshot of each
+auction house about once an hour. The API is not officially documented yet, so its endpoints may
+change. Requires a free API client from [develop.battle.net](https://develop.battle.net) set in
+`BLIZZARD_CLIENT_ID` / `BLIZZARD_CLIENT_SECRET`; without them the alerts stay disabled.
 
 ## License
 

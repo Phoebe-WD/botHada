@@ -13,6 +13,7 @@ import fs from 'fs';
 import { connectDB } from './utils/database';
 import { t } from './utils/i18n';
 import { startGvgScheduler } from './utils/gvgScheduler';
+import { startAuctionWatcher } from './utils/auctionWatcher';
 import { BotCommand, BotEvent } from './types';
 
 // ==========================================
@@ -111,6 +112,7 @@ client.once('clientReady', () => {
   console.log(`Guilds joined (${client.guilds.cache.size}): ${guilds || 'NONE'}`);
 
   startGvgScheduler(client);
+  startAuctionWatcher(client);
 });
 
 // ==========================================
