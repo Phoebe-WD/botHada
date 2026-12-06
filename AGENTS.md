@@ -234,6 +234,9 @@ verified against the live API in Dec 2026. OAuth client credentials (`BLIZZARD_C
   processed one at a time to fit Discloud's 512 MB.
 - Many item ids return 404 from the static item endpoint, so the item name is optional and items
   are added by id, never searched by name.
+- `/data/wow/media/item/{id}` (static) returns the icon (56px, `render.worldofwarcraft.com`), and
+  it works even for items whose `/data/wow/item/{id}` is 404. Alerts are embeds with the icon as
+  thumbnail; the mention goes in the message content because Discord never pings from an embed.
 
 **Profile** — faction and mode live on `AuctionProfile`, not on each item: the house is derived
 at check time, so switching faction moves the whole wishlist. Changing the profile clears

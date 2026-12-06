@@ -1,12 +1,13 @@
-import { Client } from 'discord.js';
+import { Client, EmbedBuilder } from 'discord.js';
 import { getAuctionChannel, getWishlistWatches, setWishlistLastNotified } from './config';
 import { describeHouse, getHouseId } from './auctionHouses';
 import { formatPrice } from './goldFormat';
 import { t } from './i18n';
-import { fetchLowestPrices, isAuctionApiConfigured } from './wowAuctionApi';
+import { fetchItemIcon, fetchLowestPrices, isAuctionApiConfigured } from './wowAuctionApi';
 import { AuctionProfileData, WishlistItemData } from '../types';
 
 const TICK_MS = 10 * 60_000;
+const ALERT_COLOR = '#F2C14E';
 
 export interface Watch {
   item: WishlistItemData;
@@ -26,13 +27,32 @@ function groupByHouse(watches: Watch[]): Map<number, Watch[]> {
   return groups;
 }
 
+async function buildAlertEmbed(watch: Watch, price: number): Promise<EmbedBuilder> {
+  const { item, profile } = watch;
+  const gid = item.guildId;
+
+  const embed = new EmbedBuilder()
+    .setColor(ALERT_COLOR)
+    .setTitle(`🔔 ${item.itemName ?? `#${item.itemId}`}`)
+    .addFields(
+      { name: await t(gid, 'wishlist.alert.price'), value: await formatPrice(gid, price), inline: true },
+      { name: await t(gid, 'wishlist.alert.max'), value: await formatPrice(gid, item.maxPrice), inline: true },
+      { name: await t(gid, 'wishlist.alert.house'), value: await describeHouse(gid, profile) },
+    )
+    .setFooter({ text: await t(gid, 'wishlist.alert.footer', { id: String(item.itemId) }) });
+
+  const icon = await fetchItemIcon(item.itemId).catch(() => undefined);
+  if (icon) embed.setThumbnail(icon);
+  return embed;
+}
+
 export async function deliverAlert(
   client: Client,
   watch: Watch,
   price: number,
   preface?: string,
 ): Promise<AlertDelivery> {
-  const { item, profile } = watch;
+  const { item } = watch;
   const channelId = await getAuctionChannel(item.guildId);
   if (!channelId) return 'no_channel';
 
@@ -42,19 +62,12 @@ export async function deliverAlert(
     return 'no_access';
   }
 
-  const alert = await t(item.guildId, 'wishlist.alert', {
-    user: `<@${item.userId}>`,
-    item: item.itemName ?? `#${item.itemId}`,
-    id: String(item.itemId),
-    price: await formatPrice(item.guildId, price),
-    max: await formatPrice(item.guildId, item.maxPrice),
-    house: await describeHouse(item.guildId, profile),
-  });
-
-  const content = preface ? `${preface}\n${alert}` : alert;
+  const mention = await t(item.guildId, 'wishlist.alert.mention', { user: `<@${item.userId}>` });
+  const content = preface ? `${preface}\n${mention}` : mention;
+  const embed = await buildAlertEmbed(watch, price);
 
   try {
-    await channel.send({ content, allowedMentions: { users: [item.userId] } });
+    await channel.send({ content, embeds: [embed], allowedMentions: { users: [item.userId] } });
     return 'sent';
   } catch (error) {
     console.error(`Auction: alert failed in channel ${channelId}:`, error);

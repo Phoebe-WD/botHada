@@ -234,6 +234,12 @@
             "no_access": "❌ I can't access the alerts channel. Check that the bot can view the channel and send messages there.",
             "failed": "❌ I couldn't post in the alerts channel. Check the bot's permissions in that channel."
         },
-        "alert": "🔔 {user} **{item}** (`{id}`) is at **{price}** on the auction house (your limit: {max}) · {house}"
+        "alert": {
+            "mention": "{user} an item on your wishlist dropped in price!",
+            "price": "💰 Current price",
+            "max": "🎯 Your limit",
+            "house": "🏛️ Auction house",
+            "footer": "Item #{id} · WoW Forever"
+        }
     }
 }

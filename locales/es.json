@@ -234,6 +234,12 @@
             "no_access": "❌ No puedo acceder al canal de alertas. Revisa que el bot pueda ver el canal y enviar mensajes ahí.",
             "failed": "❌ No pude publicar en el canal de alertas. Revisa los permisos del bot en ese canal."
         },
-        "alert": "🔔 {user} **{item}** (`{id}`) está a **{price}** en la subasta (tu límite: {max}) · {house}"
+        "alert": {
+            "mention": "{user} ¡un ítem de tu wishlist bajó de precio!",
+            "price": "💰 Precio actual",
+            "max": "🎯 Tu límite",
+            "house": "🏛️ Casa de subastas",
+            "footer": "Ítem #{id} · WoW Forever"
+        }
     }
 }
