@@ -12,6 +12,7 @@ async function buildEmbed(gid: string, avatarURL: string) {
       { name: await t(gid, 'help.roles_title'), value: await t(gid, 'help.roles_value') },
       { name: await t(gid, 'help.welcome_title'), value: await t(gid, 'help.welcome_value') },
       { name: await t(gid, 'help.gvg_title'), value: await t(gid, 'help.gvg_value') },
+      { name: await t(gid, 'help.wishlist_title'), value: await t(gid, 'help.wishlist_value') },
     )
     .setFooter({
       text: await t(gid, 'help.footer'),
