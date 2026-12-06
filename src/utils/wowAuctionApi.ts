@@ -124,6 +124,13 @@ export async function fetchLowestPrices(
   return { lastModified: items.lastModified, lowestPrices };
 }
 
+export async function fetchItemIcon(itemId: number): Promise<string | undefined> {
+  const res = await apiGet(`/data/wow/media/item/${itemId}`, 'static');
+  if (!res.ok) return undefined;
+  const body = (await res.json()) as { assets?: { key: string; value: string }[] };
+  return body.assets?.find((asset) => asset.key === 'icon')?.value;
+}
+
 export async function fetchItemName(itemId: number, lang: SupportedLang): Promise<string | undefined> {
   const res = await apiGet(`/data/wow/item/${itemId}`, 'static', { locale: ITEM_LOCALES[lang] });
   if (!res.ok) return undefined;

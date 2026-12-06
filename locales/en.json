@@ -169,7 +169,7 @@
         "gvg_title": "⚔️ GvG Events",
         "gvg_value": "`/gvg setup <#channel> <days> <time>` ➔ Configure the recurring GvG.\n`/gvg config` ➔ Show current configuration.\n`/gvg create <date> <time>` ➔ Create a one-off event.\n`/gvg list` ➔ List upcoming events.\n`/gvg cancel <id>` ➔ Cancel an event.\n`/gvg emoji <job> <emoji>` ➔ Customize a job's emoji.\n`/gvg reset` ➔ Delete the recurring configuration.",
         "wishlist_title": "💰 Auction Alerts (WoW Forever)",
-        "wishlist_value": "`/wowlist config <faction> <mode>` ➔ Choose your auction house.\n`/wowlist add <item> <price>` ➔ Get alerted when the item drops to your price (e.g. `12g 50s`).\n`/wowlist remove <item>` ➔ Remove an item.\n`/wowlist list` ➔ Show your wishlist.\n`/wowlist reset` ➔ Delete your profile and your whole wishlist.\n`/wowlist channel <#channel>` ➔ (Admin) Channel where alerts are posted.\n`/wowlist test` ➔ (Admin) Post a sample alert.",
+        "wishlist_value": "`/wowlist config <faction> <mode>` ➔ Choose your auction house.\n`/wowlist add <ID or Wowhead link> <price>` ➔ Get alerted when the item drops to your price.\n   e.g. `/wowlist add 2589 12g 50s` — the ID is in the Wowhead URL (`item=2589`).\n`/wowlist remove <item>` ➔ Remove an item.\n`/wowlist list` ➔ Show your wishlist.\n`/wowlist reset` ➔ Delete your profile and your whole wishlist.\n`/wowlist channel <#channel>` ➔ (Admin) Channel where alerts are posted.\n`/wowlist test` ➔ (Admin) Post a sample alert.",
         "footer": "For any questions contact Shica"
     },
     "language": {
@@ -202,7 +202,7 @@
             "success": "✅ Your auction house is now **{house}**."
         },
         "add": {
-            "usage": "⚠️ Usage: `!wowlist add <item> <price>`\nExample: `!wowlist add 2589 12g 50s 25c`",
+            "usage": "⚠️ Usage: `!wowlist add <ID or Wowhead link> <price>`\nExample: `!wowlist add 2589 12g 50s 25c` — the ID is in the Wowhead URL (`item=2589`).",
             "no_profile": "⚠️ Set your faction and mode first with `/wowlist config`.",
             "invalid_price": "⚠️ Invalid price. Examples: `12g 50s 25c`, `50s`, `12.5`. Silver and copper go from 0 to 99.",
             "limit": "⚠️ You reached the maximum of {max} items. Remove one with `/wowlist remove`.",
@@ -234,6 +234,12 @@
             "no_access": "❌ I can't access the alerts channel. Check that the bot can view the channel and send messages there.",
             "failed": "❌ I couldn't post in the alerts channel. Check the bot's permissions in that channel."
         },
-        "alert": "🔔 {user} **{item}** (`{id}`) is at **{price}** on the auction house (your limit: {max}) · {house}"
+        "alert": {
+            "mention": "{user} an item on your wishlist dropped in price!",
+            "price": "💰 Current price",
+            "max": "🎯 Your limit",
+            "house": "🏛️ Auction house",
+            "footer": "Item #{id} · WoW Forever"
+        }
     }
 }
