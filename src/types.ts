@@ -94,6 +94,25 @@ export interface GvgEventData {
   closed: boolean;
 }
 
+export type AuctionFaction = 'alliance' | 'horde' | 'neutral';
+
+export type AuctionMode = 'normal' | 'pvp' | 'rp' | 'rppvp';
+
+export interface AuctionProfileData {
+  faction: AuctionFaction;
+  mode: AuctionMode;
+}
+
+export interface WishlistItemData {
+  id: string;
+  guildId: string;
+  userId: string;
+  itemId: number;
+  itemName?: string;
+  maxPrice: number;
+  lastNotifiedPrice?: number;
+}
+
 export interface GvgScheduleData {
   channelId: string;
   title: string;

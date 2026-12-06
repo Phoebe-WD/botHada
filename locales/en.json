@@ -159,7 +159,7 @@
     },
     "help": {
         "title": "📚 Bot Help Panel",
-        "description": "Here's the list of available commands. You can use both `/command` and `!command`.\n*Note: All commands require Administrator permissions (except /help).*",
+        "description": "Here's the list of available commands. You can use both `/command` and `!command`.\n*Note: All commands require Administrator permissions (except /help and /wowlist).*",
         "general_title": "🛠️ General Setup",
         "general_value": "`/setup` ➔ Automatically creates base roles and voice channels.\n`/help` ➔ Shows this help panel.\n`/language <es/en>` ➔ Change the bot's language.",
         "roles_title": "🎭 Reaction Roles System",
@@ -168,11 +168,61 @@
         "welcome_value": "`/welcome channel <#channel>` ➔ Set the welcome channel.\n`/welcome message <text>` ➔ Change the text (`{user}` to mention).\n`/welcome image <URL>` ➔ Add a banner.\n`/welcome color <#HEX>` ➔ Change the embed color.\n`/welcome view` ➔ Show current configuration.\n`/welcome test` ➔ Simulate a member entry.\n`/welcome reset` ➔ Clear all welcome configuration.",
         "gvg_title": "⚔️ GvG Events",
         "gvg_value": "`/gvg setup <#channel> <days> <time>` ➔ Configure the recurring GvG.\n`/gvg config` ➔ Show current configuration.\n`/gvg create <date> <time>` ➔ Create a one-off event.\n`/gvg list` ➔ List upcoming events.\n`/gvg cancel <id>` ➔ Cancel an event.\n`/gvg emoji <job> <emoji>` ➔ Customize a job's emoji.\n`/gvg reset` ➔ Delete the recurring configuration.",
+        "wishlist_title": "💰 Auction Alerts (WoW Forever)",
+        "wishlist_value": "`/wowlist config <faction> <mode>` ➔ Choose your auction house.\n`/wowlist add <item> <price>` ➔ Get alerted when the item drops to your price (e.g. `12g 50s`).\n`/wowlist remove <item>` ➔ Remove an item.\n`/wowlist list` ➔ Show your wishlist.\n`/wowlist channel <#channel>` ➔ (Admin) Channel where alerts are posted.",
         "footer": "For any questions contact Shica"
     },
     "language": {
         "usage": "⚠️ Correct usage: `/language <es/en>` or `!language <es/en>`",
         "invalid": "⚠️ Unsupported language. Options: `es` (Español), `en` (English).",
         "success": "✅ Bot language changed to **English**."
+    },
+    "wishlist": {
+        "usage": "⚠️ Subcommands: `config`, `add`, `remove`, `list`, `channel`.",
+        "not_configured": "❌ Auction alerts are not enabled on this bot (Blizzard credentials are missing).",
+        "invalid_item": "⚠️ Invalid item. Use the numeric ID or a Wowhead link (e.g. `2589`).",
+        "units": {
+            "gold": "g",
+            "silver": "s",
+            "copper": "c"
+        },
+        "factions": {
+            "alliance": "Alliance",
+            "horde": "Horde",
+            "neutral": "Neutral (Blackwater)"
+        },
+        "modes": {
+            "normal": "Normal",
+            "pvp": "PvP",
+            "rp": "RP",
+            "rppvp": "RP-PvP"
+        },
+        "config": {
+            "usage": "⚠️ Usage: `!wowlist config <faction> <mode>`\nFactions: {factions}\nModes: {modes}",
+            "success": "✅ Your auction house is now **{house}**."
+        },
+        "add": {
+            "usage": "⚠️ Usage: `!wowlist add <item> <price>`\nExample: `!wowlist add 2589 12g 50s 25c`",
+            "no_profile": "⚠️ Set your faction and mode first with `/wowlist config`.",
+            "invalid_price": "⚠️ Invalid price. Examples: `12g 50s 25c`, `50s`, `12.5`. Silver and copper go from 0 to 99.",
+            "limit": "⚠️ You reached the maximum of {max} items. Remove one with `/wowlist remove`.",
+            "success": "✅ Alert created: **{item}** ≤ {price}",
+            "no_channel": "ℹ️ An administrator still needs to set the alerts channel with `/wowlist channel`."
+        },
+        "remove": {
+            "usage": "⚠️ Usage: `!wowlist remove <item>`",
+            "success": "🗑️ Item `{id}` removed from your wishlist.",
+            "not_found": "❌ Item `{id}` is not in your wishlist."
+        },
+        "list": {
+            "header": "📋 **Your wishlist** · {house}",
+            "no_profile": "not set (use `/wowlist config`)",
+            "empty": "It's empty. Add items with `/wowlist add`."
+        },
+        "channel": {
+            "usage": "⚠️ Usage: `!wowlist channel <#channel>`",
+            "success": "✅ Auction alerts will be posted in {channel}."
+        },
+        "alert": "🔔 {user} **{item}** (`{id}`) is at **{price}** on the auction house (your limit: {max}) · {house}"
     }
 }

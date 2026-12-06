@@ -159,7 +159,7 @@
     },
     "help": {
         "title": "📚 Panel de Ayuda del Bot",
-        "description": "Aquí tienes la lista de comandos disponibles. Puedes usar tanto `/comando` como `!comando`.\n*Nota: Todos los comandos requieren permisos de Administrador (excepto /help).*",
+        "description": "Aquí tienes la lista de comandos disponibles. Puedes usar tanto `/comando` como `!comando`.\n*Nota: Todos los comandos requieren permisos de Administrador (excepto /help y /wowlist).*",
         "general_title": "🛠️ Configuración General",
         "general_value": "`/setup` ➔ Crea automáticamente los roles base y canales de voz.\n`/help` ➔ Muestra este panel de información.\n`/language <es/en>` ➔ Cambia el idioma del bot.",
         "roles_title": "🎭 Sistema de Roles por Reacción",
@@ -168,11 +168,61 @@
         "welcome_value": "`/welcome channel <#canal>` ➔ Define el canal de saludos.\n`/welcome message <texto>` ➔ Cambia el texto (`{user}` para mencionar).\n`/welcome image <URL>` ➔ Añade un banner.\n`/welcome color <#HEX>` ➔ Cambia el color del marco.\n`/welcome view` ➔ Muestra la configuración actual.\n`/welcome test` ➔ Simula una entrada de miembro.\n`/welcome reset` ➔ Limpia toda la configuración.",
         "gvg_title": "⚔️ Eventos de GvG",
         "gvg_value": "`/gvg setup <#canal> <días> <hora>` ➔ Configura el GvG recurrente.\n`/gvg config` ➔ Muestra la configuración actual.\n`/gvg create <fecha> <hora>` ➔ Crea un evento puntual.\n`/gvg list` ➔ Lista los próximos eventos.\n`/gvg cancel <id>` ➔ Cancela un evento.\n`/gvg emoji <job> <emoji>` ➔ Personaliza el emoji de un job.\n`/gvg reset` ➔ Elimina la configuración recurrente.",
+        "wishlist_title": "💰 Alertas de Subasta (WoW Forever)",
+        "wishlist_value": "`/wowlist config <facción> <modo>` ➔ Elige tu casa de subastas.\n`/wowlist add <item> <precio>` ➔ Avisa cuando el ítem baje a tu precio (ej. `12g 50s`).\n`/wowlist remove <item>` ➔ Quita un ítem.\n`/wowlist list` ➔ Muestra tu wishlist.\n`/wowlist channel <#canal>` ➔ (Admin) Canal donde se publican las alertas.",
         "footer": "Cualquier cosa comunicarse con Shica"
     },
     "language": {
         "usage": "⚠️ Uso correcto: `/language <es/en>` o `!language <es/en>`",
         "invalid": "⚠️ Idioma no soportado. Opciones: `es` (Español), `en` (English).",
         "success": "✅ Idioma del bot cambiado a **Español**."
+    },
+    "wishlist": {
+        "usage": "⚠️ Subcomandos: `config`, `add`, `remove`, `list`, `channel`.",
+        "not_configured": "❌ Las alertas de subasta no están habilitadas en este bot (faltan las credenciales de Blizzard).",
+        "invalid_item": "⚠️ Ítem inválido. Usa el ID numérico o un link de Wowhead (ej. `2589`).",
+        "units": {
+            "gold": "o",
+            "silver": "p",
+            "copper": "c"
+        },
+        "factions": {
+            "alliance": "Alianza",
+            "horde": "Horda",
+            "neutral": "Neutral (Blackwater)"
+        },
+        "modes": {
+            "normal": "Normal",
+            "pvp": "PvP",
+            "rp": "RP",
+            "rppvp": "RP-PvP"
+        },
+        "config": {
+            "usage": "⚠️ Uso: `!wowlist config <facción> <modo>`\nFacciones: {factions} (o alianza, horda)\nModos: {modes}",
+            "success": "✅ Tu casa de subastas ahora es **{house}**."
+        },
+        "add": {
+            "usage": "⚠️ Uso: `!wowlist add <item> <precio>`\nEjemplo: `!wowlist add 2589 12g 50s 25c`",
+            "no_profile": "⚠️ Primero configura tu facción y modo con `/wowlist config`.",
+            "invalid_price": "⚠️ Precio inválido. Ejemplos: `12g 50s 25c`, `12o 50p`, `50s`, `12.5`. Plata y cobre van de 0 a 99.",
+            "limit": "⚠️ Llegaste al máximo de {max} ítems. Quita alguno con `/wowlist remove`.",
+            "success": "✅ Alerta creada: **{item}** ≤ {price}",
+            "no_channel": "ℹ️ Un administrador aún debe configurar el canal de alertas con `/wowlist channel`."
+        },
+        "remove": {
+            "usage": "⚠️ Uso: `!wowlist remove <item>`",
+            "success": "🗑️ Ítem `{id}` quitado de tu wishlist.",
+            "not_found": "❌ El ítem `{id}` no está en tu wishlist."
+        },
+        "list": {
+            "header": "📋 **Tu wishlist** · {house}",
+            "no_profile": "sin configurar (usa `/wowlist config`)",
+            "empty": "Está vacía. Agrega ítems con `/wowlist add`."
+        },
+        "channel": {
+            "usage": "⚠️ Uso: `!wowlist channel <#canal>`",
+            "success": "✅ Las alertas de subasta se publicarán en {channel}."
+        },
+        "alert": "🔔 {user} **{item}** (`{id}`) está a **{price}** en la subasta (tu límite: {max}) · {house}"
     }
 }

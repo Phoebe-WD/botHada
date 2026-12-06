@@ -4,7 +4,13 @@ import WelcomeConfig from '../models/WelcomeConfig';
 import GuildConfig from '../models/GuildConfig';
 import GvgSchedule, { IGvgSchedule } from '../models/GvgSchedule';
 import GvgEvent, { IGvgEvent } from '../models/GvgEvent';
+import AuctionProfile from '../models/AuctionProfile';
+import WishlistItem, { IWishlistItem } from '../models/WishlistItem';
 import {
+  AuctionFaction,
+  AuctionMode,
+  AuctionProfileData,
+  WishlistItemData,
   RolesData,
   WelcomeData,
   GvgEventData,
@@ -96,6 +102,114 @@ export async function setGuildLanguage(guildId: string, language: string): Promi
     { upsert: true },
   );
   langCache.set(guildId, { value: language, expires: Date.now() + LANG_CACHE_TTL });
+}
+
+export async function getAuctionChannel(guildId: string): Promise<string | undefined> {
+  const config = await GuildConfig.findOne({ guildId });
+  return config?.auctionChannelId;
+}
+
+export async function setAuctionChannel(guildId: string, channelId: string): Promise<void> {
+  await GuildConfig.findOneAndUpdate(
+    { guildId },
+    { $set: { auctionChannelId: channelId }, $setOnInsert: { guildId } },
+    { upsert: true },
+  );
+}
+
+// ==========================================
+// AUCTION WISHLIST
+// ==========================================
+
+function toWishlistItemData(doc: HydratedDocument<IWishlistItem>): WishlistItemData {
+  return {
+    id: doc._id.toString(),
+    guildId: doc.guildId,
+    userId: doc.userId,
+    itemId: doc.itemId,
+    itemName: doc.itemName,
+    maxPrice: doc.maxPrice,
+    lastNotifiedPrice: doc.lastNotifiedPrice,
+  };
+}
+
+export async function getAuctionProfile(
+  guildId: string,
+  userId: string,
+): Promise<AuctionProfileData | null> {
+  const doc = await AuctionProfile.findOne({ guildId, userId });
+  return doc ? { faction: doc.faction as AuctionFaction, mode: doc.mode as AuctionMode } : null;
+}
+
+/** Switching house makes previously notified prices meaningless, so they are cleared. */
+export async function setAuctionProfile(
+  guildId: string,
+  userId: string,
+  profile: AuctionProfileData,
+): Promise<void> {
+  await AuctionProfile.findOneAndUpdate(
+    { guildId, userId },
+    { $set: profile, $setOnInsert: { guildId, userId } },
+    { upsert: true },
+  );
+  await WishlistItem.updateMany({ guildId, userId }, { $unset: { lastNotifiedPrice: '' } });
+}
+
+export async function getUserWishlist(guildId: string, userId: string): Promise<WishlistItemData[]> {
+  const docs = await WishlistItem.find({ guildId, userId }).sort({ itemName: 1 });
+  return docs.map(toWishlistItemData);
+}
+
+export async function saveWishlistItem(data: {
+  guildId: string;
+  userId: string;
+  itemId: number;
+  itemName?: string;
+  maxPrice: number;
+}): Promise<void> {
+  const { guildId, userId, itemId, ...fields } = data;
+  await WishlistItem.findOneAndUpdate(
+    { guildId, userId, itemId },
+    {
+      $set: fields,
+      $setOnInsert: { guildId, userId, itemId },
+      $unset: { lastNotifiedPrice: '' },
+    },
+    { upsert: true },
+  );
+}
+
+export async function removeWishlistItem(
+  guildId: string,
+  userId: string,
+  itemId: number,
+): Promise<boolean> {
+  const result = await WishlistItem.deleteOne({ guildId, userId, itemId });
+  return result.deletedCount > 0;
+}
+
+export async function getWishlistWatches(): Promise<
+  { item: WishlistItemData; profile: AuctionProfileData }[]
+> {
+  const [items, profiles] = await Promise.all([WishlistItem.find(), AuctionProfile.find()]);
+  const profileByUser = new Map(
+    profiles.map((p) => [
+      `${p.guildId}:${p.userId}`,
+      { faction: p.faction as AuctionFaction, mode: p.mode as AuctionMode },
+    ]),
+  );
+
+  return items.flatMap((doc) => {
+    const profile = profileByUser.get(`${doc.guildId}:${doc.userId}`);
+    return profile ? [{ item: toWishlistItemData(doc), profile }] : [];
+  });
+}
+
+export async function setWishlistLastNotified(id: string, price: number | null): Promise<void> {
+  const update = price === null
+    ? { $unset: { lastNotifiedPrice: '' } }
+    : { $set: { lastNotifiedPrice: price } };
+  await WishlistItem.updateOne({ _id: id }, update);
 }
 
 // ==========================================
