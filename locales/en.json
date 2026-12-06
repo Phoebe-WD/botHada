@@ -169,7 +169,7 @@
         "gvg_title": "⚔️ GvG Events",
         "gvg_value": "`/gvg setup <#channel> <days> <time>` ➔ Configure the recurring GvG.\n`/gvg config` ➔ Show current configuration.\n`/gvg create <date> <time>` ➔ Create a one-off event.\n`/gvg list` ➔ List upcoming events.\n`/gvg cancel <id>` ➔ Cancel an event.\n`/gvg emoji <job> <emoji>` ➔ Customize a job's emoji.\n`/gvg reset` ➔ Delete the recurring configuration.",
         "wishlist_title": "💰 Auction Alerts (WoW Forever)",
-        "wishlist_value": "`/wowlist config <faction> <mode>` ➔ Choose your auction house.\n`/wowlist add <item> <price>` ➔ Get alerted when the item drops to your price (e.g. `12g 50s`).\n`/wowlist remove <item>` ➔ Remove an item.\n`/wowlist list` ➔ Show your wishlist.\n`/wowlist channel <#channel>` ➔ (Admin) Channel where alerts are posted.",
+        "wishlist_value": "`/wowlist config <faction> <mode>` ➔ Choose your auction house.\n`/wowlist add <item> <price>` ➔ Get alerted when the item drops to your price (e.g. `12g 50s`).\n`/wowlist remove <item>` ➔ Remove an item.\n`/wowlist list` ➔ Show your wishlist.\n`/wowlist reset` ➔ Delete your profile and your whole wishlist.\n`/wowlist channel <#channel>` ➔ (Admin) Channel where alerts are posted.\n`/wowlist test` ➔ (Admin) Post a sample alert.",
         "footer": "For any questions contact Shica"
     },
     "language": {
@@ -178,7 +178,7 @@
         "success": "✅ Bot language changed to **English**."
     },
     "wishlist": {
-        "usage": "⚠️ Subcommands: `config`, `add`, `remove`, `list`, `channel`.",
+        "usage": "⚠️ Subcommands: `config`, `add`, `remove`, `list`, `reset`, `channel`, `test`.",
         "not_configured": "❌ Auction alerts are not enabled on this bot (Blizzard credentials are missing).",
         "invalid_item": "⚠️ Invalid item. Use the numeric ID or a Wowhead link (e.g. `2589`).",
         "units": {
@@ -222,6 +222,17 @@
         "channel": {
             "usage": "⚠️ Usage: `!wowlist channel <#channel>`",
             "success": "✅ Auction alerts will be posted in {channel}."
+        },
+        "reset": {
+            "success": "🗑️ Deleted your auction profile and your whole wishlist.",
+            "nothing": "ℹ️ You had no profile or saved items."
+        },
+        "test": {
+            "preface": "🧪 **Test alert** — this is how real alerts will look:",
+            "sent": "✅ Test alert posted in the alerts channel.",
+            "no_channel": "⚠️ Set the alerts channel first with `/wowlist channel`.",
+            "no_access": "❌ I can't access the alerts channel. Check that the bot can view the channel and send messages there.",
+            "failed": "❌ I couldn't post in the alerts channel. Check the bot's permissions in that channel."
         },
         "alert": "🔔 {user} **{item}** (`{id}`) is at **{price}** on the auction house (your limit: {max}) · {house}"
     }

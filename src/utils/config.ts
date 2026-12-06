@@ -188,6 +188,14 @@ export async function removeWishlistItem(
   return result.deletedCount > 0;
 }
 
+export async function deleteAuctionData(guildId: string, userId: string): Promise<boolean> {
+  const [profile, items] = await Promise.all([
+    AuctionProfile.deleteOne({ guildId, userId }),
+    WishlistItem.deleteMany({ guildId, userId }),
+  ]);
+  return profile.deletedCount + items.deletedCount > 0;
+}
+
 export async function getWishlistWatches(): Promise<
   { item: WishlistItemData; profile: AuctionProfileData }[]
 > {

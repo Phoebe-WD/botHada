@@ -8,10 +8,12 @@ import { AuctionProfileData, WishlistItemData } from '../types';
 
 const TICK_MS = 10 * 60_000;
 
-interface Watch {
+export interface Watch {
   item: WishlistItemData;
   profile: AuctionProfileData;
 }
+
+export type AlertDelivery = 'sent' | 'no_channel' | 'no_access' | 'failed';
 
 const lastModifiedByHouse = new Map<number, string>();
 
@@ -24,18 +26,23 @@ function groupByHouse(watches: Watch[]): Map<number, Watch[]> {
   return groups;
 }
 
-async function sendAlert(client: Client, watch: Watch, price: number): Promise<boolean> {
+export async function deliverAlert(
+  client: Client,
+  watch: Watch,
+  price: number,
+  preface?: string,
+): Promise<AlertDelivery> {
   const { item, profile } = watch;
   const channelId = await getAuctionChannel(item.guildId);
-  if (!channelId) return false;
+  if (!channelId) return 'no_channel';
 
   const channel = await client.channels.fetch(channelId).catch(() => null);
   if (!channel?.isSendable()) {
     console.error(`Auction: cannot access alert channel ${channelId} in guild ${item.guildId}`);
-    return false;
+    return 'no_access';
   }
 
-  const content = await t(item.guildId, 'wishlist.alert', {
+  const alert = await t(item.guildId, 'wishlist.alert', {
     user: `<@${item.userId}>`,
     item: item.itemName ?? `#${item.itemId}`,
     id: String(item.itemId),
@@ -44,12 +51,14 @@ async function sendAlert(client: Client, watch: Watch, price: number): Promise<b
     house: await describeHouse(item.guildId, profile),
   });
 
+  const content = preface ? `${preface}\n${alert}` : alert;
+
   try {
     await channel.send({ content, allowedMentions: { users: [item.userId] } });
-    return true;
+    return 'sent';
   } catch (error) {
     console.error(`Auction: alert failed in channel ${channelId}:`, error);
-    return false;
+    return 'failed';
   }
 }
 
@@ -62,7 +71,9 @@ async function evaluateWatch(client: Client, watch: Watch, lowest: number | unde
   }
   if (item.lastNotifiedPrice !== undefined && lowest >= item.lastNotifiedPrice) return;
 
-  if (await sendAlert(client, watch, lowest)) await setWishlistLastNotified(item.id, lowest);
+  if ((await deliverAlert(client, watch, lowest)) === 'sent') {
+    await setWishlistLastNotified(item.id, lowest);
+  }
 }
 
 async function checkHouse(client: Client, houseId: number, watches: Watch[]): Promise<void> {

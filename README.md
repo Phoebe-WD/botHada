@@ -51,7 +51,7 @@ only reads `RAM` from `discloud.config` when the app is created.
 ## Commands
 
 All commands require Administrator permissions, except `/help` and `/wowlist` (only
-`/wowlist channel` is admin-only). Use `/command` (slash) or `!command` (prefix).
+`/wowlist channel` and `/wowlist test` are admin-only). Use `/command` (slash) or `!command` (prefix).
 
 | Command | Description |
 |---------|-------------|
@@ -77,7 +77,9 @@ All commands require Administrator permissions, except `/help` and `/wowlist` (o
 | `/wowlist add <item> <price>` | Get alerted when an item drops to your price |
 | `/wowlist remove <item>` | Remove an item from your wishlist |
 | `/wowlist list` | Show your wishlist and auction house |
+| `/wowlist reset` | Delete your auction profile and whole wishlist |
 | `/wowlist channel <#channel>` | (Admin) Channel where price alerts are posted |
+| `/wowlist test` | (Admin) Post a sample alert in the alerts channel |
 | `/language <es/en>` | Change bot language per server |
 | `/help` | Show the help panel |
 
