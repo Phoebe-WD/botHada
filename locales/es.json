@@ -169,7 +169,7 @@
         "gvg_title": "⚔️ Eventos de GvG",
         "gvg_value": "`/gvg setup <#canal> <días> <hora>` ➔ Configura el GvG recurrente.\n`/gvg config` ➔ Muestra la configuración actual.\n`/gvg create <fecha> <hora>` ➔ Crea un evento puntual.\n`/gvg list` ➔ Lista los próximos eventos.\n`/gvg cancel <id>` ➔ Cancela un evento.\n`/gvg emoji <job> <emoji>` ➔ Personaliza el emoji de un job.\n`/gvg reset` ➔ Elimina la configuración recurrente.",
         "wishlist_title": "💰 Alertas de Subasta (WoW Forever)",
-        "wishlist_value": "`/wowlist config <facción> <modo>` ➔ Elige tu casa de subastas.\n`/wowlist add <item> <precio>` ➔ Avisa cuando el ítem baje a tu precio (ej. `12g 50s`).\n`/wowlist remove <item>` ➔ Quita un ítem.\n`/wowlist list` ➔ Muestra tu wishlist.\n`/wowlist reset` ➔ Borra tu perfil y toda tu wishlist.\n`/wowlist channel <#canal>` ➔ (Admin) Canal donde se publican las alertas.\n`/wowlist test` ➔ (Admin) Publica una alerta de prueba.",
+        "wishlist_value": "`/wowlist config <facción> <modo>` ➔ Elige tu casa de subastas.\n`/wowlist add <ID o link de Wowhead> <precio>` ➔ Avisa cuando el ítem baje a tu precio.\n   Ej: `/wowlist add 2589 12g 50s` — el ID está en la URL de Wowhead (`item=2589`).\n`/wowlist remove <item>` ➔ Quita un ítem.\n`/wowlist list` ➔ Muestra tu wishlist.\n`/wowlist reset` ➔ Borra tu perfil y toda tu wishlist.\n`/wowlist channel <#canal>` ➔ (Admin) Canal donde se publican las alertas.\n`/wowlist test` ➔ (Admin) Publica una alerta de prueba.",
         "footer": "Cualquier cosa comunicarse con Shica"
     },
     "language": {
@@ -202,7 +202,7 @@
             "success": "✅ Tu casa de subastas ahora es **{house}**."
         },
         "add": {
-            "usage": "⚠️ Uso: `!wowlist add <item> <precio>`\nEjemplo: `!wowlist add 2589 12g 50s 25c`",
+            "usage": "⚠️ Uso: `!wowlist add <ID o link de Wowhead> <precio>`\nEjemplo: `!wowlist add 2589 12g 50s 25c` — el ID está en la URL de Wowhead (`item=2589`).",
             "no_profile": "⚠️ Primero configura tu facción y modo con `/wowlist config`.",
             "invalid_price": "⚠️ Precio inválido. Ejemplos: `12g 50s 25c`, `12o 50p`, `50s`, `12.5`. Plata y cobre van de 0 a 99.",
             "limit": "⚠️ Llegaste al máximo de {max} ítems. Quita alguno con `/wowlist remove`.",

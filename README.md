@@ -74,7 +74,7 @@ All commands require Administrator permissions, except `/help` and `/wowlist` (o
 | `/gvg emoji <job> <emoji>` | Override the emoji shown for a job |
 | `/gvg reset` | Delete the recurring schedule |
 | `/wowlist config <faction> <mode>` | Choose your WoW Forever auction house |
-| `/wowlist add <item> <price>` | Get alerted when an item drops to your price |
+| `/wowlist add <ID / Wowhead link> <price>` | Get alerted when an item drops to your price |
 | `/wowlist remove <item>` | Remove an item from your wishlist |
 | `/wowlist list` | Show your wishlist and auction house |
 | `/wowlist reset` | Delete your auction profile and whole wishlist |
